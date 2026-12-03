@@ -4,13 +4,17 @@ description: Tutorial on how to land approved and reviewed patches to Thunderbir
 
 # Landing Patches
 
-## Getting access to land patches
+For Thunderbird, sheriffs land all patches to the main branch. Once a patch has been approved (for example, the Phabricator revision is accepted and you have completed a successful try build, see [Try Server](try-server.md)), add the `checkin-needed-tb` keyword to the Bugzilla bug. This notifies the sheriffs that the patch is ready to land.
 
-To land patches to Thunderbird, you'll need [Level 3 Commit Access](http://www.mozilla.org/hacking/commit-access-policy/). You can learn more about Mozilla's commit access policies and start the process of signing up for an account here: [Becoming a Mozilla Contributor](http://www.mozilla.org/hacking/committer/)
+The rest of this page is a guide for sheriffs, and for anyone who has been authorised to land patches.
+
+## Sheriff access to land patches
+
+To land patches to Thunderbird, sheriffs need [Level 3 Commit Access](http://www.mozilla.org/hacking/commit-access-policy/). You can learn more about Mozilla's commit access policies and start the process of signing up for an account here: [Becoming a Mozilla Contributor](http://www.mozilla.org/hacking/committer/)
 
 ## Before landing patches
 
-**Is the tree open?** Thunderbird main is synced to comm-central where CI is run. Check [TreeHerder](https://treeherder.mozilla.org/#/jobs?repo=comm-central) – the name of the tree in the top-left corner shows you the status of the tree. Usually it's "open" (a green circle is displayed), which means you can land. Other statuses are "approval required" (yellow padlock) and "closed" (red X) which mean you can't land without permission, and in fact the server will prevent you from doing so.
+**Is the tree open?** Thunderbird main is synced to comm-central where CI is run. Check [TreeHerder](https://treeherder.mozilla.org/#/jobs?repo=comm-central) – the name of the tree in the top-left corner shows you the status of the tree. Usually it's "open" (a green circle is displayed), which means sheriffs can land. Other statuses are "approval required" (yellow padlock) and "closed" (red X) which mean nothing can be landed without permission, and in fact the server will prevent it.
 
 **Is it a good time to land patches?** The best time to land patches is shortly after Mozilla updates the Firefox main branch. Since Thunderbird builds on top of Firefox, landing at this time will ensure that the build will get the latest changes.
 
@@ -34,10 +38,10 @@ Lando is used to land phabricator patches into the Thunderbird main branch. All 
 
 The [Lando User Guide](https://moz-conduit.readthedocs.io/en/latest/lando-user.html) has details on how to land patches.
 
-Having gained level 3 access, you can land code to the Thunderbird main branch.
+Having gained level 3 access, sheriffs can land code to the Thunderbird main branch.
 
 {% hint style="danger" %}
-You should not land patches without having completed a successful try build [Try Server](try-server.md).
+Do not land patches that have not had a successful try build, see [Try Server](try-server.md).
 {% endhint %}
 
 ### Steps before landing patches
@@ -50,12 +54,12 @@ Be sure your commit message is clear and has been approved during review. The st
 Always check the reviewer in a commit message matches the person who actually reviewed the patch. A patch could be reviewed by someone other than the originally intended person, or it could have been sent to a group of reviewers.
 {% endhint %}
 
-Thunderbird operates a "sheriffing" rota, where specific individuals ("sheriffs") are responsible for landing new patches on the Thunderbird main branch. This means that, in most cases, you probably don't need to land your own patches. Instead add the keyword `checkin-needed-tb` to the Bugzilla bug, and one of our friendly sheriffs will land it for you.
+Thunderbird operates a "sheriffing" rota, where specific individuals ("sheriffs") are responsible for landing new patches on the Thunderbird main branch.
 
 After landing to the Thunderbird main branch, the code will sync to Mercurial where CI will run. You can take a look at [TreeHerder](https://treeherder.mozilla.org/#/jobs?repo=comm-central) to see the changes show up at the top of the list.
 
 {% hint style="warning" %}
-If your patch is faulty (i.e. it breaks the build or fails tests), it may be backed out without any warning. It's up to you to fix it.
+If your patch is faulty (i.e. it breaks the build or fails tests), it may be backed out without any warning. It's up to the patch author to fix it.
 
 The tree is monitored for failures by a team of people and although they are nice people they are not expected to tolerate your broken patch. A tree without failures is much easier to work with for everybody concerned.
 {% endhint %}

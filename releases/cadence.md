@@ -37,40 +37,19 @@ The general release cadence consists of 2-week cycles, with each branch correspo
 
 ---
 
-### **Stabilization Milestones**
-
-#### **Daily Soft Code Freeze**
-- A 1-week soft code freeze occurs for main prior to merging into beta.
-- During this time:
-  - Risky code should not land in main.
-  - Features controlled by a feature flag that were disabled in Daily should not be enabled.
-
-#### **Pre-Merge Reviews**
-- Prior to both merges, reviews are conducted for all changes included in the merge.
-- Code may be backed out if:
-  - It is deemed too risky.
-  - It introduces new crashes or high-severity bugs.
-  - It reduces the overall quality of Thunderbird.
-  - It introduces a bug and a follow-up fix cannot be provided in a reasonable timeframe.
-
----
-
-### **Sample Release Timeline for Thunderbird 154**
+### **Sample Release Timeline for Thunderbird 160**
 
 | Milestone                                | Date          |
 |------------------------------------------|---------------|
-| Thunderbird 154.0a1 starts               | Jun 22        |
-| Thunderbird 154.0a1 soft code freeze     | Jul 13–Jul 20 |
-| Thunderbird 154.0a1 pre-merge review     | Jul 16        |
-| Thunderbird merge 154.0a1 main → beta    | Jul 20        |
-| Thunderbird 154.0b1                      | Jul 22        |
-| Thunderbird 154.0b2                      | Jul 29        |
-| Thunderbird 154.0b3                      | Aug 5         |
-| Thunderbird 154.0b4 pre-merge review     | Aug 6         |
-| Thunderbird 154.0b4                      | Aug 12        |
-| Thunderbird merge 154.0b4 beta → release | Aug 12        |
-| Thunderbird 154.0                        | Aug 18        |
-| Thunderbird 154.0.1                      | Sep 1         |
+| Thunderbird 160.0a1 starts               | Oct 8         |
+| Thunderbird merge 160.0a1 main → beta    | Oct 22        |
+| Thunderbird 160.0b1                      | Oct 26        |
+| Thunderbird 160.0b2                      | Oct 28        |
+| Thunderbird 160.0b3                      | Nov 2         |
+| Thunderbird 160.0b4                      | Nov 4         |
+| Thunderbird merge 160.0b4 beta → release | Nov 4         |
+| Thunderbird 160.0                        | Nov 10        |
+| Thunderbird 160.0.1                      | Nov 17        |
 
 ---
 

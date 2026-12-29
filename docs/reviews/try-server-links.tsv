@@ -1,0 +1,3 @@
+file:thunderbird-development/fixing-a-bug/try-server.md | parent:#199 | line:106 | type:broken-image | path:.gitbook/assets/tryserver-output (1) | fix:add .jpeg extension | status:confirmed-broken
+file:thunderbird-development/fixing-a-bug/try-server.md | parent:#199 | line:171 | type:broken-image | path:.gitbook/assets/trybuilds (2).jpeg | fix:verify existence | status:false-positive
+file:thunderbird-development/fixing-a-bug/try-server.md | parent:#199 | line:175 | type:broken-image | path:.gitbook/assets/try-target (1).jpeg | fix:verify existence | status:false-positive

@@ -20,7 +20,7 @@ Making sense of the **Thunderbird** source code, and knowing where to look, will
 
 ## Debugging Core Code
 
-JavaScript code can be debugged using the built-in [developer tools toolbox](https://firefox-source-docs.mozilla.org/devtools-user/browser_toolbox/index.html). Debugging core C++ code requires [external tools](https://firefox-source-docs.mozilla.org/contributing/index.html).
+JavaScript code can be debugged using the built-in [developer tools toolbox]. For help opening the console logs, see the [Mozilla Knowledge Base article on using developer tools](https://support.mozilla.org/kb/console-window-logging-javascript).(https://firefox-source-docs.mozilla.org/devtools-user/browser_toolbox/index.html). Debugging core C++ code requires [external tools](https://firefox-source-docs.mozilla.org/contributing/index.html).
 
 ## Creating Patches
 
@@ -32,7 +32,19 @@ If you don't need to build Thunderbird, you can just get the Thunderbird source:
 git clone https://github.com/thunderbird/thunderbird-desktop
 ```
 
-If you plan to build with your changes, you'll first need to get the latest Firefox source code, and check it out into a local directory `source` (or however you want to call it). Then, get the latest Thunderbird source code. It needs to be placed **inside** the Mozilla source code, in a directory named `comm/`:
+### Easy Path: Clone Only
+
+If you only need to read or modify Thunderbird source code without building, you can clone just the Thunderbird repository:
+
+```
+git clone https://github.com/thunderbird/thunderbird-desktop
+```
+
+Then explore the code on [SearchFox](https://searchfox.org/comm-central/source/) or [GitHub](https://github.com/thunderbird/thunderbird-desktop).
+
+### Full Path: Clone and Build
+
+If you plan to build with your changes, you'll first need to get the latest Firefox source code with your changes, you'll first need to get the latest Firefox source code, and check it out into a local directory `source` (or however you want to call it). Then, get the latest Thunderbird source code. It needs to be placed **inside** the Mozilla source code, in a directory named `comm/`:
 
 ```
 git clone https://github.com/mozilla-firefox/firefox source/

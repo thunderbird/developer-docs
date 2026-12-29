@@ -196,3 +196,42 @@ To find the matching revision, open the log of the comm-central decision (D) tas
 ## Testing Beta, Release, or ESR patches
 
 When doing a Try run for patches to Beta, Release, or ESR, the steps are the same as above. (For example, you do not need to change anything in your `hgrc` file or git origin.) The try server is smart enough to automatically detect which one to build and test. This works because of the `.gecko_rev.yml` file. Note that some things might not work the same way as on `comm-central` (e.g. the `--artifact` option only works on `comm-central`).
+
+
+## Testing with Non-Tip mozilla-central
+
+Sometimes you need to test a Thunderbird patch against a specific version of Firefox/mozilla-central (not the latest tip). This is useful when:
+
+1. The Thunderbird change depends on a specific mozilla-central revision
+2. You're backporting a fix to an older release
+
+### Steps
+
+1. Find the mozilla-central revision you need (check the `.gecko_rev.yml` file or commit messages)
+2. In the Thunderbird repository root, edit `.gecko_rev.yml`:
+
+```yaml
+GECKO_HEAD_REPOSITORY: https://hg.mozilla.org/mozilla-central
+GECKO_HEAD_REV: <specific-revision-here>
+```
+
+3. Push to try-comm-central as usual
+4. The Try server will build against the specified mozilla-central revision
+
+{% hint style="warning" %}
+Be careful when mixing revisions. Changes to build configuration in mozilla-central but not comm-central (or vice versa) can cause build failures.
+{% endhint %}
+
+## Testing Comm-Central patches with custom mozilla-central revisions
+
+If you have a specific mozilla-central revision and want to test comm-central patches against it:
+
+1. Edit `.gecko_rev.yml` in the Thunderbird source:
+```yaml
+GECKO_HEAD_REPOSITORY: https://hg.mozilla.org/try
+GECKO_HEAD_REV: <mozilla-central-revision>
+```
+
+2. Push your comm-central patch to try-comm-central as usual.
+
+For more details, see the [Testing Firefox patches](#testing-firefox-patches) section above.

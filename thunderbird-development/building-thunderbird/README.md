@@ -4,6 +4,8 @@ description: How to build and run Thunderbird.
 
 # Building Thunderbird
 
+> **Note:** These instructions target `comm-central` (the main development branch). Building `comm-beta` or ESR versions may require different steps — see [Building ESR Versions](esr-build.md).
+
 ## Hardware Requirements
 
 * At least **4 GB of RAM**. 8 GB or more is recommended. While you can build Thunderbird on older hardware it can take quite a bit of time to compile on slower machines with less RAM.

@@ -59,7 +59,7 @@ Building can take a significant amount of time, depending on your system, OS, an
 
 ### Make Your Build Faster
 
-Follow this guide to rely on [sccache](https://firefox-source-docs.mozilla.org/setup/configuring\_build\_options.html?highlight=sccache#sccache) and other [Tips for making builds faster](https://firefox-source-docs.mozilla.org/build/buildsystem/slow.html#why-the-build-system-is-slow).
+Follow this guide to rely on [sccache](https://firefox-source-docs.mozilla.org/setup/ccache.html) and other [Tips for making builds faster](https://firefox-source-docs.mozilla.org/contributing/continuous_integration.html).
 
 ## Running Thunderbird
 

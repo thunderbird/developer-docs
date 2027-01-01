@@ -23,6 +23,6 @@ Uplifts to Beta, Release, and ESR are limited to high-impact bug fixes. Features
 - Fixes for high-impact bugs in a major feature.
 
 ### **Process for Uplifts**
-Requesting an uplift is done by setting the relevant flag (`approval-comm-beta`, `approval-comm-release`, or `approval-comm-esr`) on a Bugzilla patch attachment to `?`. An Uplift Request Form is automatically generated to provide the required information. All uplifts must use the Uplift Request Form.
+Requesting an uplift is done by setting the relevant flag (`approval-comm-beta`, `approval-comm-release`, or `approval-comm-esr`) on a Bugzilla patch attachment to `?`. An Uplift Request Form is automatically generated ([Bugzilla Uplift Request Form](https://bugzilla.mozilla.org/bugzilla_enterprise.cgi)) to provide the required information. All uplifts must use the Uplift Request Form.
 
 Ensure uplift requests are submitted at least two working days prior to any scheduled release date. This will allow the release team to build the release the day before the scheduled release date, giving ample time for troubleshooting and testing prior to release day.

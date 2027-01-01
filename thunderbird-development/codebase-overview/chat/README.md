@@ -7,7 +7,6 @@ Chat Core is the code for instant messaging that is used by Thunderbird. It prov
 * Account configuration
 * [Contacts storage](contacts.md)
 * Message logging
-* [Emoticon (smileys) handling](/broken/pages/-MWcejMPW-yA3myoicPl)
 
 The Chat Core code lives in the chat/ directory of the [Thunderbird](https://github.com/thunderbird/thunderbird-desktop) repository.
 

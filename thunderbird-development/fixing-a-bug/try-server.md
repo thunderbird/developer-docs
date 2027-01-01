@@ -163,18 +163,33 @@ To find the name of any particular task, click on existing instance in Treeherde
 
 If you commit with neither Try syntax nor a `try_task_config.json` file (or you want to add to an existing run), you can one or more tasks using Treeherder. Once the decision (D) task has completed, click the drop-down arrow to the right of it, and choose "Add new jobs".
 
-## Get an installable build from a Try run
+## Finding Your Results on Treeherder
 
-When the build at `https://treeherder.mozilla.org/jobs?repo=try-comm-central` is complete (normally takes 1-2 hours):
+After your push completes, you can view the build and test results in [Treeherder](https://treeherder.mozilla.org/#/jobs?repo=try-comm-central).
 
-* Click the green "B" (for build) or "Ba" (for artifact build) next to one of the following: "Windows opt", "Windows AArch64 opt" (for Windows ARM computers), "Linux opt", "macOS opt", "macOS AArch64 opt" (for non-Intel Macs only), or any variant with "opt" replaced with "Shippable" (or "debug" if instructed to use a debug build).\
-  ![](<../../.gitbook/assets/trybuilds (2).jpeg>)\
-* In the black header below click "Artifacts and Debugging Tools".
-* In the Artifacts section, to download the install file click on `target.installer.exe` (Windows), `target.tar.bz2` (Linux), or `target.dmg` (Mac).\
-  \
-  ![](<../../.gitbook/assets/try-target (1).jpeg>)\
-  \
-* Install the downloaded file.
+### Step-by-Step
+
+1. Open [Treeherder for try-comm-central](https://treeherder.mozilla.org/#/jobs?repo=try-comm-central) in your browser.
+2. Your push should appear as a row at the top of the list (filtered by `repo=try-comm-central`). If you don't see it, make sure you're selecting the correct repository — **try-comm-central**, not `try` or `comm-central`.
+3. Each row shows a set of jobs: builds (labeled "B" or "Ba") and tests (labeled "T"). Click on any job icon to see details.
+4. **To download an installable build:** Click a green "B" (opt build) or "Ba" (artifact build) for your platform (Windows, Linux, or macOS), then click **"Artifacts and Debugging Tools"** in the job detail panel, and download the installer file (`target.installer.exe`, `target.tar.bz2`, or `target.dmg`).
+
+### Understanding the Jobs View
+
+| Column | Description |
+|---|---|
+| **B** (orange) | Full (non-artifact) build |
+| **Ba** (green) | Artifact build |
+| **T** (blue/green) | Test job |
+| **D** (blue) | Decision task (start of the pipeline) |
+
+Click the dropdown arrow next to the decision (D) task to add new jobs manually, or to re-trigger a failed job.
+
+### Troubleshooting
+
+- **Push not showing up:** Wait a few minutes for the decision task to run. Check your push log for confirmation that the push succeeded.
+- **Jobs failing immediately:** The decision task may have failed due to configuration issues. Click the "D" job and check the log for error messages.
+- **Results for wrong platform:** Double-check that you pushed to `try-comm-central` and not `comm-central` or `try`.
 
 ## Testing Firefox patches
 
@@ -196,3 +211,42 @@ To find the matching revision, open the log of the comm-central decision (D) tas
 ## Testing Beta, Release, or ESR patches
 
 When doing a Try run for patches to Beta, Release, or ESR, the steps are the same as above. (For example, you do not need to change anything in your `hgrc` file or git origin.) The try server is smart enough to automatically detect which one to build and test. This works because of the `.gecko_rev.yml` file. Note that some things might not work the same way as on `comm-central` (e.g. the `--artifact` option only works on `comm-central`).
+
+
+## Testing with Non-Tip mozilla-central
+
+Sometimes you need to test a Thunderbird patch against a specific version of Firefox/mozilla-central (not the latest tip). This is useful when:
+
+1. The Thunderbird change depends on a specific mozilla-central revision
+2. You're backporting a fix to an older release
+
+### Steps
+
+1. Find the mozilla-central revision you need (check the `.gecko_rev.yml` file or commit messages)
+2. In the Thunderbird repository root, edit `.gecko_rev.yml`:
+
+```yaml
+GECKO_HEAD_REPOSITORY: https://hg.mozilla.org/mozilla-central
+GECKO_HEAD_REV: <specific-revision-here>
+```
+
+3. Push to try-comm-central as usual
+4. The Try server will build against the specified mozilla-central revision
+
+{% hint style="warning" %}
+Be careful when mixing revisions. Changes to build configuration in mozilla-central but not comm-central (or vice versa) can cause build failures.
+{% endhint %}
+
+## Testing Comm-Central patches with custom mozilla-central revisions
+
+If you have a specific mozilla-central revision and want to test comm-central patches against it:
+
+1. Edit `.gecko_rev.yml` in the Thunderbird source:
+```yaml
+GECKO_HEAD_REPOSITORY: https://hg.mozilla.org/try
+GECKO_HEAD_REV: <mozilla-central-revision>
+```
+
+2. Push your comm-central patch to try-comm-central as usual.
+
+For more details, see the [Testing Firefox patches](#testing-firefox-patches) section above.

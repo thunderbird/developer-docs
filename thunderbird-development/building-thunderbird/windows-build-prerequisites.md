@@ -51,6 +51,50 @@ cd source/
 git clone https://github.com/thunderbird/thunderbird-desktop comm/
 ```
 
+### Scripted
+
+The [`bootstrap.py`](https://raw.githubusercontent.com/thunderbird/thunderbird-desktop/main/python/rocboot/bin/bootstrap.py) script will grab the two source repos you need, run `./mach bootstrap` for you, and set up a necessary `mozconfig` file. Download this file to the directory where you would like your source code folder to live, either by clicking the link and moving the file to the appropriate location or using `wget`. Then make it executable and run it.
+
+From the MozillaBuild shell (`start-shell.bat`):
+
+```bash
+mkdir tb-build && cd tb-build
+wget https://raw.githubusercontent.com/thunderbird/thunderbird-desktop/main/python/rocboot/bin/bootstrap.py
+chmod +x bootstrap.py
+./bootstrap.py
+```
+
+This will create a `source/` directory with both a `mozconfig` and a `comm/` folder inside.
+
+The `source/` repository contains the Firefox source and defaults to the `main` branch.
+
+The `source/comm` repository also defaults to the `main` branch.
+
+The `mozconfig` file is set up to build Thunderbird and you can verify this with `cat mozconfig`; the `--enable-project` parameter should be `comm/mail`:
+
+```
+ac_add_options --enable-project=comm/mail
+```
+
+### Manually
+
+If you would rather manually gather the source code, perform the bootstrap, and create your `mozconfig` file, then follow these steps.
+
+#### Checkout the Source Code
+
+Get the latest Firefox source code, and check it out into a local directory `source` (or however you want to call it). Then, get the latest Thunderbird source code. It needs to be placed **inside** the Mozilla source code, in a directory named `comm/`:
+
+```bash
+git clone https://github.com/mozilla-firefox/firefox source/
+cd source/
+git clone https://github.com/thunderbird/thunderbird-desktop comm/
+```
+
+#### Create `mozconfig` File
+
+Run the bootstrap command below to install required dependencies. Then create your `mozconfig` file (see [Building Thunderbird](./README.md#build-configuration) for details).
+
+
 ### Mach Bootstrap
 
 In the `source` directory run the following command to get additional dependencies needed to install Thunderbird:

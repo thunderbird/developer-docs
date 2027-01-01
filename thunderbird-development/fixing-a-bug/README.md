@@ -20,17 +20,9 @@ Making sense of the **Thunderbird** source code, and knowing where to look, will
 
 ## Debugging Core Code
 
-JavaScript code can be debugged using the built-in [developer tools toolbox]. For help opening the console logs, see the [Mozilla Knowledge Base article on using developer tools](https://support.mozilla.org/kb/console-window-logging-javascript).(https://firefox-source-docs.mozilla.org/devtools-user/browser_toolbox/index.html). Debugging core C++ code requires [external tools](https://firefox-source-docs.mozilla.org/contributing/index.html).
+JavaScript code can be debugged using the built-in [developer tools toolbox]. For help opening the console logs, see the [Mozilla Knowledge Base article on using developer tools](https://support.mozilla.org/kb/console-window-logging-javascript). Debugging core C++ code requires [external tools](https://firefox-source-docs.mozilla.org/contributing/index.html).
 
 ## Creating Patches
-
-### Checkout the Source Code
-
-If you don't need to build Thunderbird, you can just get the Thunderbird source:
-
-```
-git clone https://github.com/thunderbird/thunderbird-desktop
-```
 
 ### Easy Path: Clone Only
 
@@ -44,7 +36,7 @@ Then explore the code on [SearchFox](https://searchfox.org/comm-central/source/)
 
 ### Full Path: Clone and Build
 
-If you plan to build with your changes, you'll first need to get the latest Firefox source code with your changes, you'll first need to get the latest Firefox source code, and check it out into a local directory `source` (or however you want to call it). Then, get the latest Thunderbird source code. It needs to be placed **inside** the Mozilla source code, in a directory named `comm/`:
+If you plan to build with your changes, you'll first need to get the latest Firefox source code and check it out into a local directory (e.g., `source/`). Then, get the latest Thunderbird source code. It needs to be placed **inside** the Mozilla source code, in a directory named `comm/`:
 
 ```
 git clone https://github.com/mozilla-firefox/firefox source/
@@ -89,6 +81,21 @@ $ git commit
 
 Using standard forms for commit messages not only looks better when looking at the revision logs, it also helps various automation tools parse the messages.
 
+### Writing good commit messages
+
+The commit message should describe **what change you made**, not just the bug number. Reviewers and future readers should understand the change from the message alone.
+
+| Bug | Bad commit message | Good commit message |
+|---|---|---|
+| Bug 12345 — Unable to use GPG smartcards on macOS | `Fix broken smartcards on macOS` | `Enable loading unsigned shared libraries on macOS` |
+| Bug 67890 — Email not sending | `Fix email sending` | `Set SMTP password from keychain on first connection` |
+
+This convention helps when:
+- Browsing revision history to understand why a change was made
+- Porting fixes between branches or versions
+- Writing release notes
+- Understanding the scope of a change without opening the diff
+
 Commit messages should be of the form:
 
 ```
@@ -132,6 +139,30 @@ To review your patch, run:
 ```
 $ git show
 ```
+
+## Running tests locally
+
+Before submitting a patch, run relevant tests locally to catch issues early. This saves reviewer time and avoids unnecessary revision cycles.
+
+### CSS parsability test
+
+If you changed any CSS files, run the `browser_parsable_css.js` test locally before submitting:
+
+```
+./mach test browser/base/content/test/static/browser_parsable_css.js
+```
+
+This test checks for typos or mistakes in CSS files and runs on every push to the server. Running it locally first prevents failures that would otherwise block your patch from landing.
+
+### Running the full test suite
+
+For changes that touch core code, run the full test suite for the relevant directory:
+
+```
+./mach test path/to/directory/
+```
+
+See [Testing](../testing/README.md) for more details.
 
 ## Working with a stack of patches
 

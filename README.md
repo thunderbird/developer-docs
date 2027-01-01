@@ -49,3 +49,33 @@ If you want to participate in discussions about Thunderbird development, these a
 
 If you want to ask questions in real-time about how to hack on Thunderbird, you can join our development chat channel at [\#maildev:mozilla.org](https://chat.mozilla.org/#/room/#maildev:mozilla.org)
 
+## Site-Level Concerns
+
+The following issues affect the developer.thunderbird.net site itself and require council or deployment-team action:
+
+- **#137** — Support header link should point to developer community, not general support
+- **#220** — Color contrast too low on table of contents links
+- **#229** — Columns and feedback trigger layout issues
+- **#232** — Logo update on developer.thunderbird.net
+
+These are tracked as open issues. Site-level changes are outside the scope of documentation PRs and should be raised with the Thunderbird council or deployment team.
+
+## Deprecated Issues
+
+The following issues reference obsolete workflows or tools no longer relevant to Thunderbird:
+
+- **#23** — hg bookmarks configuration: Thunderbird migrated from Mercurial to Git; this is obsolete
+- **#22** — mq page banner recommending bookmarks: Mercurial MQ is obsolete after Git migration
+
+These issues should be closed by the council as stale/obsolete.
+
+## Pending Council Decisions
+
+The following issues require council or maintainer review before action:
+
+- **#198** — Remove section about supported Manifest Keys and supported APIs: The referenced sections (`add-ons/mailextensions/supported-manifest-keys.md` and `add-ons/mailextensions/supported-webextension-api.md`) link to external documentation and may still serve as entry points. Removal requires council approval.
+- **#162** — Name suggestion for "K-9 -> Thunderbird For Android" release: This is a historical naming question for a past release, not actionable for documentation.
+
+
+
+
